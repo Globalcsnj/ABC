@@ -196,18 +196,34 @@ scanInput.addEventListener('input', () => {
 });
 
 async function processScan(code) {
-    const body = new FormData();
-    body.append('session_id', SESSION_ID);
-    body.append('code', code);
-    body.append('current_location', currentLocation);
-    body.append('current_sublocation', currentSublocation);
+    // Build a fresh body each attempt (a FormData stream can't be reused).
+    const makeBody = () => {
+        const b = new FormData();
+        b.append('session_id', SESSION_ID);
+        b.append('code', code);
+        b.append('current_location', currentLocation);
+        b.append('current_sublocation', currentSublocation);
+        return b;
+    };
 
-    let data;
-    try {
-        const res = await fetch('/api/scan', { method: 'POST', body });
-        data = await res.json();
-    } catch {
-        showFeedback('❌ Connection error', 'error');
+    // Retry a few times so a momentary database lock or network blip (common
+    // when two PCs scan into the same count) doesn't silently drop a scan.
+    let data = null;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+            const res = await fetch('/api/scan', { method: 'POST', body: makeBody() });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            data = await res.json();
+            break;
+        } catch (e) {
+            if (attempt < 3) {
+                showFeedback('⏳ Busy, retrying…', 'duplicate');
+                await new Promise(r => setTimeout(r, 250 * attempt));
+            }
+        }
+    }
+    if (!data) {
+        showFeedback('❌ Could not save that scan — please scan it again', 'error');
         return;
     }
 

@@ -10,6 +10,11 @@ os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
 async def get_db():
     db = await aiosqlite.connect(DB_PATH)
     db.row_factory = aiosqlite.Row
+    # Let two scanners on two PCs write to the same count without colliding:
+    # WAL lets reads continue during a write, and busy_timeout makes a write
+    # wait up to 5s for a lock instead of failing immediately and dropping a scan.
+    await db.execute("PRAGMA journal_mode=WAL")
+    await db.execute("PRAGMA busy_timeout=5000")
     try:
         yield db
     finally:
@@ -18,6 +23,9 @@ async def get_db():
 
 async def init_db():
     async with aiosqlite.connect(DB_PATH) as db:
+        # Switch the database to WAL once at startup so concurrent access
+        # (two scanning PCs) is reliable. WAL is a persistent file setting.
+        await db.execute("PRAGMA journal_mode=WAL")
         await db.executescript("""
             CREATE TABLE IF NOT EXISTS locations (
                 id TEXT PRIMARY KEY,
