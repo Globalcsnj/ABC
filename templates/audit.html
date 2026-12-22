@@ -206,20 +206,31 @@ async function processScan(code) {
         return b;
     };
 
-    // Retry a few times so a momentary database lock or network blip (common
-    // when two PCs scan into the same count) doesn't silently drop a scan.
+    // Retry only genuine failures — a network drop or a server (5xx) error,
+    // e.g. a momentary database lock when several PCs scan at once. A normal
+    // response, INCLUDING a 400 such as "scan a location first", carries a JSON
+    // message we must show, not retry and hide.
     let data = null;
     for (let attempt = 1; attempt <= 3; attempt++) {
+        let res;
         try {
-            const res = await fetch('/api/scan', { method: 'POST', body: makeBody() });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            data = await res.json();
-            break;
+            res = await fetch('/api/scan', { method: 'POST', body: makeBody() });
         } catch (e) {
-            if (attempt < 3) {
-                showFeedback('⏳ Busy, retrying…', 'duplicate');
-                await new Promise(r => setTimeout(r, 250 * attempt));
+            res = null;  // network error → retry
+        }
+        if (res && res.status < 500) {
+            // 2xx or 4xx: a real answer with a message to act on
+            try {
+                data = await res.json();
+            } catch (e) {
+                data = null;
             }
+            break;
+        }
+        // No response or a 5xx server error → wait and retry
+        if (attempt < 3) {
+            showFeedback('⏳ Busy, retrying…', 'duplicate');
+            await new Promise(r => setTimeout(r, 250 * attempt));
         }
     }
     if (!data) {

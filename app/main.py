@@ -1545,6 +1545,14 @@ async def import_items(
     except Exception as e:
         return JSONResponse({"error": f"Could not read file: {e}"}, status_code=400)
 
+    # Bravo exports are small (a few MB at most); guard against an accidental
+    # huge upload exhausting memory on the shop PC.
+    if len(content) > 50 * 1024 * 1024:
+        return JSONResponse({
+            "error": "That file is too large (over 50 MB). Upload the Bravo CSV "
+                     "or Excel export, which is much smaller."
+        }, status_code=400)
+
     # Reject PDFs and other non-text files up front with a clear message
     if content[:5] == b"%PDF-":
         return JSONResponse({

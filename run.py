@@ -1,10 +1,16 @@
+import os
 import sqlite3
+import sys
 import threading
 
 import uvicorn
 
 from app.certs import ensure_cert, get_lan_ip
 from app.database import DB_PATH
+
+# Phones can be turned off (no https server) by running `python run.py --no-phone`
+# or by double-clicking start-no-phone.bat. The computers on http keep working.
+PHONES_OFF = "--no-phone" in sys.argv or os.environ.get("ABC_DISABLE_PHONE") == "1"
 
 HTTP_PORT = 8000
 HTTPS_PORT = 8443
@@ -31,7 +37,10 @@ def _ensure_not_wal():
 if __name__ == "__main__":
     _ensure_not_wal()
     ip = get_lan_ip()
-    cert_path, key_path = ensure_cert(ip)
+    if PHONES_OFF:
+        cert_path, key_path = None, None
+    else:
+        cert_path, key_path = ensure_cert(ip)
     https_ok = bool(cert_path and key_path)
 
     print("=" * 62)
@@ -41,7 +50,11 @@ if __name__ == "__main__":
         print(f"  Phones / iPhone (camera): https://{ip}:{HTTPS_PORT}")
     print(f"  On this PC:               http://localhost:{HTTP_PORT}")
     print("")
-    if https_ok:
+    if PHONES_OFF:
+        print("  Phones are OFF for this run (no https). Only computers on the")
+        print("  http address above can connect. To allow phones again, start")
+        print("  with start.bat instead of start-no-phone.bat.")
+    elif https_ok:
         print("  Phone camera scanning needs the https address above.")
         print("  The phone shows a one-time 'Not Secure' warning the first")
         print("  time: tap Show Details / Advanced, then Visit / Proceed,")

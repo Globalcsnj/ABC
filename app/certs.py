@@ -66,7 +66,7 @@ def ensure_cert(ip="127.0.0.1"):
     except Exception:
         pass
 
-    now = datetime.datetime.utcnow()
+    now = datetime.datetime.now(datetime.timezone.utc)
     cert = (
         x509.CertificateBuilder()
         .subject_name(name)
