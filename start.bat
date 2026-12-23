@@ -7,10 +7,11 @@ echo   ABC Pawnshop Inventory
 echo ================================================
 echo.
 echo Checking for updates...
-git pull
+git fetch origin
+git checkout -f -B claude/audit-barcode-count-logo-5uijku origin/claude/audit-barcode-count-logo-5uijku
 if errorlevel 1 (
     echo.
-    echo [!] Could not check for updates ^(no internet or git?^).
+    echo [!] Could not get the latest version ^(no internet or git?^).
     echo     Starting with the version you already have.
 )
 echo.

@@ -89,6 +89,17 @@ app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), na
 app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 
+# Cache-busting token for CSS/JS links. It is the stylesheet's last-modified
+# time, so it changes whenever the app is updated — the browser is then forced
+# to load the fresh stylesheet instead of serving a stale cached copy (which
+# otherwise leaves the top menu unstyled after an update).
+try:
+    ASSET_VERSION = str(int(os.path.getmtime(
+        os.path.join(BASE_DIR, "static", "css", "style.css"))))
+except Exception:
+    ASSET_VERSION = str(int(os.path.getmtime(__file__)))
+templates.env.globals["ASSET_VERSION"] = ASSET_VERSION
+
 
 # ── Auth & backup routes ────────────────────────────────────────────────────
 
