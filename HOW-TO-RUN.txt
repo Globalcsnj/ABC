@@ -1,94 +1,133 @@
-===========================================================
-   ABC INVENTORY - HOW TO RUN THE COUNT
-   (computers + USB barcode scanners)
-===========================================================
-
-Works the same at ANY location (GCS Headquarters for testing,
-or ABC for the real count). You never type an address by hand
-- the app finds it for you each time it starts.
-
-
------------------------------------------------------------
-PART 1 - THE MAIN LAPTOP (the one that holds the data)
------------------------------------------------------------
-
-1. Connect the laptop to the WiFi where you are.
-
-2. Open the "abc" folder and double-click:  start.bat
-   A black window opens. Wait a few seconds.
-
-3. It prints two lines, like this:
-        On this PC:      http://localhost:8000
-        Other computers: http://192.168.1.42:8000   (same WiFi)
-   WRITE DOWN that second address. (Your numbers will differ.)
-
-4. FIRST TIME ON THIS WIFI ONLY:
-   In the "abc" folder, right-click:  allow-firewall.bat
-   Choose "Run as administrator", then click Yes.
-   (A window flashes and closes - that is normal.)
-
-5. In the laptop's browser, sign in.   Password:  GCS2026
-   Start or open your count. Note its link, for example:
-        http://192.168.1.42:8000/audit/10
+###############################################################
+#                                                             #
+#        ABC INVENTORY  -  HOW TO RUN THE COUNT               #
+#                                                             #
+#   Works anywhere. The app finds its own address every       #
+#   time. You never type an address by hand.                  #
+#                                                             #
+###############################################################
 
 
------------------------------------------------------------
-PART 2 - THE OTHER COMPUTER(S)
------------------------------------------------------------
-
-6. Connect it to the SAME WiFi as the laptop.
-
-7. Open Chrome or Edge. Type the laptop's address from
-   step 3 (for example  http://192.168.1.42:8000 ).
-   Sign in with the same password:  GCS2026
-
-8. Open the SAME count from step 5.
-
-   (You can add a 3rd or 4th computer the same way - no limit.)
+WHAT YOU NEED
+-------------
+  [ ] The main laptop (it holds all the data)
+  [ ] One or more other computers (optional, to count faster)
+  [ ] One USB barcode scanner for each computer
+  [ ] All of them on the SAME WiFi
 
 
------------------------------------------------------------
-PART 3 - THE SCANNERS
------------------------------------------------------------
+===============================================================
+  STEP 1 -  START THE MAIN LAPTOP
+===============================================================
 
-9.  Plug one USB scanner into each computer.
-    Windows sets it up by itself - no driver needed.
+  1a. Connect the laptop to the WiFi.
 
-10. Test it in Notepad: scan any barcode, the numbers
-    should appear. If they do, it works in the app.
+  1b. Open the "abc" folder and DOUBLE-CLICK:   start.bat
 
-11. On the count page, CLICK ONCE in the scan box, then scan.
+  1c. A black window opens. Wait a few seconds.
+      It will show an address like this:
 
+            Other computers:  http://192.168.1.42:8000
 
------------------------------------------------------------
-PART 4 - COUNTING
------------------------------------------------------------
+      ^ Write that address down. (Your numbers will differ.)
 
-*  ALWAYS SCAN A LOCATION FIRST (for example 001), THEN its
-   items, then the next location.
-   (If you scan an item with no location set, it will say
-    "Scan a location first" - that is a reminder, not an error.)
+  1d. A web page opens by itself. Sign in.
+            Password:  GCS2026
 
-*  Split the store by area so two people never scan the same
-   shelf (Person A does 001-010, Person B does 011-020).
-
-*  Scanning the same item twice shows "Already scanned" and
-   skips it - no double counting.
-
-*  When finished, close the count from either computer and
-   open the report. It includes everything everyone scanned.
+  1e. ONLY THE FIRST TIME ON A NEW WIFI:
+      In the "abc" folder, RIGHT-CLICK:   allow-firewall.bat
+      Choose "Run as administrator"  ->  click Yes.
+      (A window flashes and closes. That is normal.)
 
 
------------------------------------------------------------
-IF SOMETHING IS WRONG
------------------------------------------------------------
+===============================================================
+  STEP 2 -  START A COUNT
+===============================================================
 
-*  Other computer can't open the address?
-   - Both on the SAME WiFi?
-   - Did you run allow-firewall.bat as administrator on the
-     laptop for this WiFi? (Part 1, step 4.)
-   - Re-type the address exactly, including  http://  and  :8000
+  2a. On the page, click:   Start Count
 
-*  To stop the app: close the black window on the laptop.
+  2b. Pick what you want to count, then begin.
 
-===========================================================
+  2c. Keep this count open. If other computers join,
+      they all use THIS SAME count.
+
+
+===============================================================
+  STEP 3 -  ADD OTHER COMPUTERS  (optional)
+===============================================================
+
+  3a. Put the other computer on the SAME WiFi as the laptop.
+
+  3b. Open Chrome or Edge.
+      Type the address you wrote down in Step 1c.
+      (Example:  http://192.168.1.42:8000 )
+
+  3c. Sign in with the same password:  GCS2026
+
+  3d. Open the SAME count the laptop started.
+
+  (You can add a 3rd or 4th computer the same way.)
+
+
+===============================================================
+  STEP 4 -  THE SCANNERS
+===============================================================
+
+  4a. Plug one USB scanner into each computer.
+      Windows sets it up by itself. No setup needed.
+
+  4b. Click once inside the "Scan" box on the page.
+
+  4c. Test it: scan any barcode. The numbers should appear.
+
+
+===============================================================
+  STEP 5 -  COUNTING  (the important rule)
+===============================================================
+
+  >>> ALWAYS SCAN THE LOCATION FIRST, THEN THE ITEMS. <<<
+
+     1. Scan the LOCATION barcode   (for example:  001)
+     2. Scan every ITEM in that location
+     3. Move to the next location and repeat
+
+  Good to know:
+    - If you scan an item before a location, it reminds you:
+      "Scan a location first."  That is normal, not an error.
+    - Scanning the same item twice says "Already scanned"
+      and skips it. No double counting.
+    - Two people? Split the store so you never scan the same
+      shelf (Person A: 001-010,  Person B: 011-020).
+
+
+===============================================================
+  STEP 6 -  FINISH
+===============================================================
+
+  6a. When everyone is done, close the count (from any
+      computer).
+
+  6b. Open the report. It includes everything that everyone
+      scanned.
+
+  6c. To stop the app: close the black window on the laptop.
+
+
+===============================================================
+  IF SOMETHING LOOKS WRONG
+===============================================================
+
+  * The menu at the top looks messy or cut off?
+      -> Press  Ctrl + F5  once to refresh the page.
+
+  * Another computer can't open the address?
+      -> Are both on the SAME WiFi?
+      -> Did you run allow-firewall.bat as administrator
+         on the laptop for this WiFi?  (Step 1e)
+      -> Re-type the address carefully, including
+         http://  at the start and  :8000  at the end.
+
+  * The app looks old / out of date?
+      -> Double-click  UPDATE-NOW.bat  once, then start.bat.
+
+###############################################################
