@@ -47,7 +47,6 @@ pause — you can resume this count anytime from the Home page.</p>
     <input type="text" id="scanInput" class="scan-input"
            placeholder="Waiting for scan..." autocomplete="off" autofocus>
     <div class="scan-camera-row">
-        <button type="button" class="btn btn-outline" onclick="startCameraScan()">📷 Scan with Camera</button>
         <button type="button" class="btn btn-outline" id="manualToggleBtn" onclick="toggleManualEntry()">⌨️ No Scanner? Enter Manually</button>
     </div>
     <div id="manualEntryPanel" class="manual-entry-panel hidden">
@@ -118,9 +117,6 @@ function updateProgress(found) {
     document.getElementById('progressText').textContent = `${found} of ${exp} expected items scanned`;
 }
 updateProgress({{ already_found }});
-
-// Camera scanning feeds barcodes into the same flow as the USB scanner
-window.onCameraScan = (code) => processScan(code);
 
 const scanInput = document.getElementById('scanInput');
 const feedback  = document.getElementById('scanFeedback');
